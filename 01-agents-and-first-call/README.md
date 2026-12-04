@@ -10,11 +10,15 @@ Code for lesson 1 of *Master Agentic AI with Java: Spring AI & AWS Bedrock*.
 
 ## Configure
 
+Settings live in `.env` at the repository root, shared by all lessons
+(see `.env.example`). Load it before running:
+
 ```bash
-export AWS_REGION=us-east-1
-export AWS_BEARER_TOKEN_BEDROCK=<your-api-key>   # or use an AWS CLI profile
-# optional: export BEDROCK_MODEL_ID=global.anthropic.claude-haiku-5-5
+set -a; source ../.env; set +a
 ```
+
+`BEDROCK_MODEL_ID` defaults to `global.anthropic.claude-haiku-5-5`. Any Converse model
+works, for example `apac.amazon.nova-micro-v1:0` from `ap-south-1`.
 
 ## Run
 
@@ -34,4 +38,4 @@ mvn -q compile exec:java # runs FirstCall
 | `AgentLoop` | The think → act → observe loop with a step limit, no AI library |
 | `FirstCall` | Two calls, showing the input tokens grow with the history |
 
-Pinned versions: AWS SDK BOM 2.59.13, JUnit 6.0.3, Surefire 3.5.5, exec-maven-plugin 3.7.0.
+Pinned versions: AWS SDK BOM 2.59.13, slf4j-nop 1.7.36, JUnit 6.0.3, Surefire 3.5.5, exec-maven-plugin 3.7.0.

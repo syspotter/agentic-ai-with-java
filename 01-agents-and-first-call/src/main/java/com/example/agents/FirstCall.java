@@ -1,5 +1,6 @@
 package com.example.agents;
 
+import software.amazon.awssdk.core.exception.SdkException;
 import software.amazon.awssdk.regions.Region;
 
 public class FirstCall {
@@ -23,6 +24,10 @@ public class FirstCall {
 
             ChatReply second = chat.send(system, conversation);
             print(second);
+        } catch (SdkException e) {
+            // Print AWS errors here, while the SDK's classes can still load.
+            // Under exec:java, an uncaught one is reported as a missing class instead.
+            System.err.println("Bedrock call failed: " + e.getMessage());
         }
     }
 
